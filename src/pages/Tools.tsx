@@ -7,6 +7,8 @@ import { EmptyState } from '../components/EmptyState';
 import { loadToolsData } from '../lib/loadData';
 import { createToolSearch } from '../lib/fuse';
 import type { Tool } from '../lib/schemas';
+import { setTitle } from '@/lib/utils';
+import { Helmet } from '@dr.pogodin/react-helmet';
 
 export function Tools() {
   const [tools, setTools] = useState<Tool[]>([]);
@@ -77,6 +79,12 @@ export function Tools() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Helmet>
+        <title>{setTitle("Tools")}</title>
+        <meta name="description" content="Browse and search a curated collection of developer tools by category and tags. Find the right tool to boost your productivity and workflow." />
+        <meta property="og:title" content={setTitle("Tools")} />
+        <meta property="og:description" content="Browse and search a curated collection of developer tools by category and tags. Find the right tool to boost your productivity and workflow." />
+      </Helmet>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
           Developer Tools

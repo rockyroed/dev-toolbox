@@ -1,8 +1,16 @@
 import { Link } from 'react-router-dom';
+import { setTitle } from '@/lib/utils';
+import { Helmet } from '@dr.pogodin/react-helmet';
 
 export function NotFound() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Helmet>
+        <title>{setTitle("404 - Not Found")}</title>
+        <meta name="description" content="The page you're looking for doesn't exist. It might have been moved, deleted, or you entered the wrong URL." />
+        <meta property="og:title" content={setTitle("404 - Not Found")} />
+        <meta property="og:description" content="The page you're looking for doesn't exist. It might have been moved, deleted, or you entered the wrong URL." />
+      </Helmet>
       <div className="text-center py-12">
         <div className="mx-auto h-24 w-24 text-gray-400 dark:text-gray-500 mb-8">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">

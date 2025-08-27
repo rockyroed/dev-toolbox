@@ -7,6 +7,8 @@ import { EmptyState } from '../components/EmptyState';
 import { loadTipsData } from '../lib/loadData';
 import { createTipSearch } from '../lib/fuse';
 import type { Tip } from '../lib/schemas';
+import { setTitle } from '@/lib/utils';
+import { Helmet } from '@dr.pogodin/react-helmet';
 
 export function Tips() {
   const [tips, setTips] = useState<Tip[]>([]);
@@ -77,6 +79,12 @@ export function Tips() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Helmet>
+        <title>{setTitle("Tips")}</title>
+        <meta name="description" content="Browse practical coding tips and best practices for developers. Find quick solutions, improve your workflow, and level up your skills with Dev Toolbox." />
+        <meta property="og:title" content={setTitle("Tips")} />
+        <meta property="og:description" content="Browse practical coding tips and best practices for developers. Find quick solutions, improve your workflow, and level up your skills with Dev Toolbox." />
+      </Helmet>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
           Developer Tips

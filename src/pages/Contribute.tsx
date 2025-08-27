@@ -1,4 +1,6 @@
 import { Callout } from '../components/Callout';
+import { setTitle } from '@/lib/utils';
+import { Helmet } from '@dr.pogodin/react-helmet';
 
 export function Contribute() {
   const toolPrompt = `I'd like to add a new developer tool to the dev-toolbox repository. Here are the details:
@@ -50,6 +52,12 @@ My contributor info:
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Helmet>
+        <title>{setTitle("Contribute")}</title>
+        <meta name="description" content="Contribute your favorite developer tools and tips to Dev Toolbox. Help the community grow by sharing resources, best practices, and insights for developers." />
+        <meta property="og:title" content={setTitle("Contribute")} />
+        <meta property="og:description" content="Contribute your favorite developer tools and tips to Dev Toolbox. Help the community grow by sharing resources, best practices, and insights for developers." />
+      </Helmet>
       <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
         Contribute to Dev Toolbox
       </h1>

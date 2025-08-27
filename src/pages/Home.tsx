@@ -12,6 +12,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { loadAllData } from '../lib/loadData';
 import { createToolSearch, createTipSearch } from '../lib/fuse';
+import { Helmet } from '@dr.pogodin/react-helmet';
+import { setTitle } from '@/lib/utils';
 import type { Tool, Tip } from '../lib/schemas';
 
 export function Home() {
@@ -147,6 +149,12 @@ export function Home() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Helmet>
+        <title>{setTitle("Home")}</title>
+        <meta name="description" content="Discover developer tools and tips curated by the community. Learn, share, and grow as a developer with Dev Toolbox." />
+        <meta property="og:title" content={setTitle("Home")} />
+        <meta property="og:description" content="Discover developer tools and tips curated by the community. Learn, share, and grow as a developer with Dev Toolbox." />
+      </Helmet>
       <Callout type="info" className="mb-8">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-2">Welcome! Start your adventure here 🚀</h2>

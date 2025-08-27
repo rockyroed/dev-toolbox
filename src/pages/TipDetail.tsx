@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { loadTipsData } from '../lib/loadData';
 import type { Tip } from '../lib/schemas';
+import { setTitle } from '@/lib/utils';
+import { Helmet } from '@dr.pogodin/react-helmet';
 
 export function TipDetail() {
   const { id } = useParams<{ id: string }>();
@@ -37,6 +39,12 @@ export function TipDetail() {
   if (notFound || !tip) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Helmet>
+          <title>{setTitle("404 - Tip Not Found")}</title>
+          <meta name="description" content="The tip you're looking for doesn't exist. It might have been moved, deleted, or you entered the wrong URL." />
+          <meta property="og:title" content={setTitle("404 - Tip Not Found")} />
+          <meta property="og:description" content="The tip you're looking for doesn't exist. It might have been moved, deleted, or you entered the wrong URL." />
+        </Helmet>
         <div className="text-center py-12">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
             Tip Not Found
@@ -57,6 +65,12 @@ export function TipDetail() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Helmet>
+        <title>{setTitle(tip.title)}</title>
+        <meta name="description" content={tip.summary || tip.title + " from the Dev Toolbox collection."} />
+        <meta property="og:title" content={setTitle(tip.title)} />
+        <meta property="og:description" content={tip.summary || tip.title + " from the Dev Toolbox collection."} />
+      </Helmet>
       <nav className="text-sm mb-8">
         <ol className="flex items-center space-x-2 text-gray-500 dark:text-gray-400">
           <li>
